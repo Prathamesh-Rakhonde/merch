@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head><script src="/mock-api.js"></script>
+  
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="/_next/static/css/db518ff1c77bdc1b.css" data-precedence="next"/>
+  <title>My Store | MerchMindz</title>
+</head>
+<body class="bg-black antialiased">
+  <div class="flex flex-col md:flex-row h-screen bg-black text-white antialiased overflow-hidden">
+    
+    <!-- Mobile Header -->
+    <header class="md:hidden flex items-center justify-between bg-zinc-950 border-b border-zinc-800 px-4 py-3 shrink-0 z-30">
+      <div class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap w-5 h-5 text-indigo-400 shrink-0" aria-hidden="true">
+          <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path>
+        </svg> 
+        MerchMindz
+      </div>
+      <button class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 transition focus:outline-none" aria-label="Open Navigation Menu" id="open-menu-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu w-6 h-6" aria-hidden="true">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 transition-opacity duration-200 md:hidden opacity-0 pointer-events-none" id="mobile-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-zinc-950 border-r border-zinc-800 flex flex-col justify-between p-4 transform transition-transform duration-200 ease-in-out md:static md:translate-x-0 shrink-0 -translate-x-full" id="sidebar-menu"><div class="space-y-6"><div class="flex items-center justify-between px-2"><div class="text-xl font-bold tracking-tight text-white flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap w-5 h-5 text-indigo-400 shrink-0" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg> MerchMindz</div><button class="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 transition md:hidden" aria-label="Close Menu" id="close-menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-5 h-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><nav class="space-y-1"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard w-5 h-5 shrink-0" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>Dashboard</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition bg-zinc-800 text-white font-semibold" href="/dashboard/store"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-store w-5 h-5 shrink-0 text-indigo-400" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path><path d="M2 7h20"></path><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7"></path></svg>My Store</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/store/products"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-boxes w-5 h-5 shrink-0" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l6 3.43a2 2 0 0 0 2.06 0l6-3.43a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L12 9.49l-9.03 3.43z"></path><path d="m12 9.49 9.03 3.43"></path><path d="m12 9.49-9.03 3.43"></path><path d="M21 16.24v-3.24a2 2 0 0 0-.97-1.71L12 5.51l-8.03 5.78A2 2 0 0 0 3 13v3.24"></path></svg>My Store Products</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/store-changes"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-history w-5 h-5 shrink-0" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>Store Changes</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/competitors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe w-5 h-5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>Competitors</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/competitors/products"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package w-5 h-5 shrink-0" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg>Competitor Products</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/changes"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell w-5 h-5 shrink-0" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>Changes</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/products"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag w-5 h-5 shrink-0" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>Product Analytics</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/analytics"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-line w-5 h-5 shrink-0" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>Metrics & Graphs</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/scheduler"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock w-5 h-5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Scheduler Logs</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/settings"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings w-5 h-5 shrink-0" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>System Settings</a></nav></div><button class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-500 hover:bg-zinc-900 hover:text-red-400 transition w-full" id="logout-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out w-5 h-5 shrink-0" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>Sign out</button></aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 overflow-y-auto bg-black p-4 sm:p-6 md:p-8">
+      <div class="space-y-8 max-w-6xl animate-fade-up">
+        
+        <!-- Header -->
+        <div>
+          <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">My Store</h1>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">Configure and manage your Shopify storefront connections.</p>
+        </div>
+
+        <!-- Notification Banner -->
+        <div id="notification-banner" style="display: none;" class="bg-red-950/30 border border-red-500/20 rounded-xl px-4 py-3 flex items-center justify-between text-sm text-red-400 font-medium animate-fade-up">
+          <span id="notification-text">Notification message</span>
+          <button type="button" onclick="hideNotification()" class="text-zinc-400 hover:text-white p-1 rounded transition text-base font-semibold leading-none shrink-0" title="Dismiss">✕</button>
+        </div>
+
+        <!-- Add Store Form (Matches Competitors Page UI Pattern) -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-white">Add My Store</h2>
+            <span class="text-xs text-zinc-500">Store URL represents your storefront</span>
+          </div>
+          <form class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end" id="add-store-form">
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 mb-2 uppercase tracking-wider">Store Name</label>
+              <input type="text" id="input-name" required placeholder="e.g. My Brand Store" class="w-full bg-black border border-zinc-800 px-4 py-2.5 rounded-lg text-white text-sm focus:outline-none focus:border-zinc-600 transition placeholder:text-zinc-600"/>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 mb-2 uppercase tracking-wider">Store URL</label>
+              <input type="text" id="input-url" required placeholder="e.g. https://mybrand.myshopify.com" class="w-full bg-black border border-zinc-800 px-4 py-2.5 rounded-lg text-white text-sm focus:outline-none focus:border-zinc-600 transition placeholder:text-zinc-600"/>
+            </div>
+            <div>
+              <button type="submit" id="submit-btn" class="w-full bg-white hover:bg-zinc-200 text-black font-semibold text-sm py-2.5 px-4 rounded-lg transition flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                Connect Store
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Stores List Section -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-white">Active Stores</h2>
+            <span class="text-xs text-zinc-500 font-mono" id="stores-count-label">Loading...</span>
+          </div>
+
+          <div id="stores-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="col-span-2 text-center py-8">
+              <span class="text-sm font-mono text-zinc-500">Loading stores...</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // Responsive sidebar handlers
+    const openMenuBtn = document.getElementById("open-menu-btn");
+    const closeMenuBtn = document.getElementById("close-menu-btn");
+    const sidebarMenu = document.getElementById("sidebar-menu");
+    const mobileBackdrop = document.getElementById("mobile-backdrop");
+
+    function toggleMenu(isOpen) {
+      if (isOpen) {
+        sidebarMenu.classList.remove("-translate-x-full");
+        sidebarMenu.classList.add("translate-x-0");
+        mobileBackdrop.classList.remove("opacity-0", "pointer-events-none");
+        mobileBackdrop.classList.add("opacity-100", "pointer-events-auto");
+      } else {
+        sidebarMenu.classList.remove("translate-x-0");
+        sidebarMenu.classList.add("-translate-x-full");
+        mobileBackdrop.classList.remove("opacity-100", "pointer-events-auto");
+        mobileBackdrop.classList.add("opacity-0", "pointer-events-none");
+      }
+    }
+
+    openMenuBtn?.addEventListener("click", () => toggleMenu(true));
+    closeMenuBtn?.addEventListener("click", () => toggleMenu(false));
+    mobileBackdrop?.addEventListener("click", () => toggleMenu(false));
+
+    const API_BASE = window.location.port === "3000" ? "" : "";
+    const FETCH_OPTS = window.location.port === "3000" ? { credentials: "include" } : {};
+
+    // Sign out handler
+    const signOutBtn = document.getElementById("sign-out-btn") || document.getElementById("logout-btn");
+    signOutBtn?.addEventListener("click", async () => {
+      try {
+        await fetch(API_BASE + "/api/auth/logout", { method: "POST", ...FETCH_OPTS });
+      } catch (e) {}
+      window.location.href = "/";
+    });
+
+    let notificationTimer = null;
+
+    function hideNotification() {
+      const banner = document.getElementById("notification-banner");
+      if (banner) banner.style.display = "none";
+      if (notificationTimer) {
+        clearTimeout(notificationTimer);
+        notificationTimer = null;
+      }
+    }
+    window.hideNotification = hideNotification;
+
+    // Notifications helper
+    function showNotification(message, isError = true) {
+      const banner = document.getElementById("notification-banner");
+      const text = document.getElementById("notification-text");
+      if (!banner || !text) return;
+      
+      if (notificationTimer) {
+        clearTimeout(notificationTimer);
+        notificationTimer = null;
+      }
+
+      text.textContent = message;
+      if (isError) {
+        banner.className = "bg-red-950/30 border border-red-500/20 rounded-xl px-4 py-3 flex items-center justify-between text-sm text-red-400 font-medium animate-fade-up";
+      } else {
+        banner.className = "bg-emerald-950/30 border border-emerald-500/20 rounded-xl px-4 py-3 flex items-center justify-between text-sm text-emerald-400 font-medium animate-fade-up";
+      }
+      banner.style.display = "flex";
+
+      notificationTimer = setTimeout(() => {
+        banner.style.display = "none";
+        notificationTimer = null;
+      }, 10000);
+    }
+
+    // Load and render stores list
+    async function loadStores() {
+      const listContainer = document.getElementById("stores-list");
+      const countLabel = document.getElementById("stores-count-label");
+
+      try {
+        const [storeRes, subRes] = await Promise.all([
+          fetch(API_BASE + "/api/store", FETCH_OPTS),
+          fetch(API_BASE + "/api/subscription/status", FETCH_OPTS).catch(() => null),
+        ]);
+        const stores = await storeRes.json();
+        let maxStoreLimit = null;
+        if (subRes && subRes.ok) {
+          const subData = await subRes.json();
+          if (subData?.limits?.maxStores) {
+            maxStoreLimit = subData.limits.maxStores;
+          }
+        }
+        
+        if (Array.isArray(stores)) {
+          if (maxStoreLimit) {
+            countLabel.textContent = `${stores.length} / ${maxStoreLimit} store${maxStoreLimit === 1 ? '' : 's'} configured`;
+          } else {
+            countLabel.textContent = `${stores.length} store${stores.length === 1 ? '' : 's'} configured`;
+          }
+
+          if (stores.length === 0) {
+            listContainer.innerHTML = `
+              <div class="col-span-2 text-center py-12 border border-dashed border-zinc-800 rounded-xl">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag mx-auto text-zinc-600 mb-3"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
+                <span class="text-sm text-zinc-400 font-medium block">No stores connected yet</span>
+                <span class="text-xs text-zinc-600 mt-1 block">Fill out the form above with your store name and storefront URL.</span>
+              </div>
+            `;
+            return;
+          }
+
+          listContainer.innerHTML = "";
+          stores.forEach(store => {
+            const displayName = store.name || "Shopify Store";
+            const displayUrl = store.shopDomain;
+            const productCount = store.productCount || 0;
+
+            const card = document.createElement("div");
+            card.className = "bg-zinc-900 border border-zinc-800 rounded-xl p-5 flex items-center justify-between hover:border-zinc-700 transition shadow-sm";
+            card.innerHTML = `
+              <div class="space-y-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white text-base tracking-tight">${displayName}</h3>
+                    <p class="text-xs text-zinc-400 font-mono">${displayUrl}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-1">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ACTIVE
+                  </span>
+                  <span class="inline-flex items-center text-[10px] font-bold text-zinc-300 bg-zinc-800 px-2.5 py-0.5 rounded border border-zinc-700">
+                    ${productCount} discovered product${productCount === 1 ? '' : 's'}
+                  </span>
+                </div>
+              </div>
+
+              <button class="text-zinc-500 hover:text-red-400 p-2 rounded-lg hover:bg-zinc-800/50 transition delete-btn" data-id="${store.id}" title="Delete Store">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-2">
+                  <path d="M3 6h18"></path>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                  <line x1="10" x2="10" y1="11" y2="17"></line>
+                  <line x1="14" x2="14" y1="11" y2="17"></line>
+                </svg>
+              </button>
+            `;
+            listContainer.appendChild(card);
+          });
+
+          // Add delete click listeners
+          document.querySelectorAll(".delete-btn").forEach(btn => {
+            btn.addEventListener("click", async (e) => {
+              const id = btn.getAttribute("data-id");
+              if (confirm("Are you sure you want to delete this store? Its associated catalog products will also be removed.")) {
+                await deleteStore(id);
+              }
+            });
+          });
+
+        } else {
+          showNotification(stores.error || "Failed to load stores");
+        }
+      } catch (err) {
+        console.error(err);
+        showNotification("Failed to connect to the backend server");
+      }
+    }
+
+    // Add store submit handler
+    const addForm = document.getElementById("add-store-form");
+    const submitBtn = document.getElementById("submit-btn");
+
+    addForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideNotification();
+
+      const name = document.getElementById("input-name").value.trim();
+      const baseUrl = document.getElementById("input-url").value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="animate-spin h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Discovering...
+      `;
+
+      try {
+        const response = await fetch(API_BASE + "/api/store", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, baseUrl }),
+          ...FETCH_OPTS
+        });
+        
+        const resData = await response.json();
+        
+        if (response.ok) {
+          document.getElementById("input-name").value = "";
+          document.getElementById("input-url").value = "";
+          showNotification(`Store "${name}" connected successfully! ${resData.productCount || 0} products discovered.`, false);
+          await loadStores();
+        } else {
+          document.getElementById("input-name").value = "";
+          document.getElementById("input-url").value = "";
+          showNotification(resData.error || "Failed to add store");
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById("input-name").value = "";
+        document.getElementById("input-url").value = "";
+        showNotification("An error occurred while connecting the store.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+          Connect Store
+        `;
+      }
+    });
+
+    // Delete store function
+    async function deleteStore(id) {
+      hideNotification();
+      try {
+        const response = await fetch(API_BASE + `/api/store/${id}`, { method: "DELETE", ...FETCH_OPTS });
+        const resData = await response.json();
+        
+        if (response.ok) {
+          showNotification("Store deleted successfully.", false);
+          await loadStores();
+        } else {
+          showNotification(resData.error || "Failed to delete store");
+        }
+      } catch (err) {
+        console.error(err);
+        showNotification("An error occurred during deletion.");
+      }
+    }
+
+    // Initial load
+    loadStores();
+  </script>
+<script src="/sidebar-nav.js"></script></body>
+</html>

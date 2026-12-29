@@ -1,0 +1,11 @@
+{
+  "name": "merchmindz-intelligence-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-contained portfolio showcase demo of MerchMindz Intelligence",
+  "scripts": {
+    "start": "node serve-frontend.mjs",
+    "frontend": "node serve-frontend.mjs",
+    "build": "node -e \"console.log('Static portfolio demo ready in ./frontend')\""
+  }
+}
