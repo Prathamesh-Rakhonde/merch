@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head><script src="/mock-api.js"></script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MerchMindz — E-Commerce Competitive Intelligence Platform</title>
+  <meta name="description" content="Know what your competitors are doing. Know what your store should do next. Automated hourly crawl, meaningful change detection, and AI-powered strategy briefs."/>
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Base Tailwind Stylesheet -->
+  <link rel="stylesheet" href="/_next/static/css/db518ff1c77bdc1b.css"/>
+  
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-code: 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --bg-dark: #09090b;
+      --card-bg: rgba(20, 20, 24, 0.75);
+      --border-color: rgba(39, 39, 42, 0.85);
+      --accent-indigo: #6366f1;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: var(--font-main);
+      background-color: #09090b;
+      color: #fafafa;
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .font-mono {
+      font-family: var(--font-code);
+    }
+    
+    /* Layout Containers */
+    .landing-container {
+      width: 100%;
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .landing-container-sm {
+      width: 100%;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    
+    /* Background subtle grid */
+    .bg-grid-texture {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    
+    /* Radial Glow Gradients */
+    .glow-hero {
+      background: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(99, 102, 241, 0.22), rgba(168, 85, 247, 0.12), transparent 75%);
+    }
+    .glow-section {
+      background: radial-gradient(ellipse 700px 400px at 50% 50%, rgba(99, 102, 241, 0.1), transparent 70%);
+    }
+    
+    /* Glass Cards */
+    .panel-card {
+      background: rgba(18, 18, 22, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(39, 39, 42, 0.85);
+      border-radius: 18px;
+    }
+    .panel-card-hover {
+      background: rgba(18, 18, 22, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(39, 39, 42, 0.85);
+      border-radius: 18px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .panel-card-hover:hover {
+      background: rgba(22, 22, 28, 0.9);
+      border-color: rgba(99, 102, 241, 0.5);
+      transform: translateY(-4px) !important;
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(99, 102, 241, 0.25);
+      transition-delay: 0s !important;
+      transition-duration: 0.25s !important;
+    }
+    .panel-card-hover:hover .step-num {
+      color: rgba(129, 140, 248, 0.75);
+      text-shadow: 0 0 14px rgba(129, 140, 248, 0.35);
+    }
+    .panel-card-hover.highlight-card:hover {
+      border-color: rgba(129, 140, 248, 0.75);
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.8), 0 0 28px -4px rgba(99, 102, 241, 0.4);
+    }
+    .panel-card-hover.highlight-card:hover .step-num {
+      color: #a5b4fc;
+      text-shadow: 0 0 16px rgba(129, 140, 248, 0.6);
+    }
+
+    /* Scroll Reveal Animations (Bi-directional) */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Stagger Delays when entering viewport */
+    .stagger-1 { transition-delay: 0.08s; }
+    .stagger-2 { transition-delay: 0.16s; }
+    .stagger-3 { transition-delay: 0.24s; }
+    .stagger-4 { transition-delay: 0.32s; }
+    .stagger-5 { transition-delay: 0.40s; }
+    .stagger-6 { transition-delay: 0.48s; }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .panel-card-hover {
+        transition: none !important;
+        transform: none !important;
+      }
+      .panel-card-hover:hover {
+        transform: none !important;
+      }
+      .pulse-ring-indicator {
+        animation: none !important;
+      }
+    }
+
+    /* Gradients */
+    .gradient-hero-title {
+      background: linear-gradient(135deg, #a5b4fc 0%, #c084fc 50%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-subtle-title {
+      background: linear-gradient(135deg, #ffffff 40%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Grids */
+    .grid-3-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .grid-4-col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .grid-2-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-3-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-4-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .grid-3-col, .grid-4-col, .grid-2-col {
+        grid-template-columns: 1fr;
+      }
+      .landing-container, .landing-container-sm {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    /* Status Pulse */
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.4; }
+    }
+    .pulse-ring-indicator {
+      animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Architecture Horizontal Grid */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .pipeline-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .pipeline-arrow {
+        transform: rotate(90deg);
+        margin: 8px auto;
+      }
+    }
+
+    /* Archive 2-Column Master-Detail Layout */
+    .archive-layout {
+      display: flex;
+      flex-direction: row;
+      min-height: 420px;
+    }
+    .archive-sidebar {
+      width: 34%;
+      border-right: 1px solid rgba(39, 39, 42, 0.85);
+      background: rgba(12, 12, 14, 0.85);
+      padding: 20px;
+    }
+    .archive-detail {
+      width: 66%;
+      padding: 28px;
+      background: rgba(18, 18, 22, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media (max-width: 768px) {
+      .archive-layout {
+        flex-direction: column;
+      }
+      .archive-sidebar, .archive-detail {
+        width: 100%;
+        border-right: none;
+      }
+      .archive-sidebar {
+        border-bottom: 1px solid rgba(39, 39, 42, 0.85);
+      }
+    }
+    /* Desktop / Mobile Visibility Rules */
+    .desktop-nav, .desktop-actions {
+      display: flex;
+      align-items: center;
+    }
+    .mobile-menu-btn {
+      display: none;
+    }
+    #mobile-menu {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .desktop-nav, .desktop-actions {
+        display: none !important;
+      }
+      .mobile-menu-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+    @media (min-width: 769px) {
+      .mobile-menu-btn, #mobile-menu {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-black text-zinc-100 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- ========================================================================= -->
+  <!-- 1. NAVBAR                                                                 -->
+  <!-- ========================================================================= -->
+  <header style="position: sticky; top: 0; z-index: 50; width: 100%; border-bottom: 1px solid rgba(39, 39, 42, 0.8); background: rgba(9, 9, 11, 0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+    <div class="landing-container" style="height: 72px; display: flex; align-items: center; justify-content: space-between;">
+      
+      <!-- Brand Logo -->
+      <a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <div style="width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #a855f7); display: flex; align-items: center; justify-content: center; padding: 7px; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 100%; height: 100%; color: #ffffff;">
+            <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path>
+          </svg>
+        </div>
+        <span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff;">Merch<span class="gradient-hero-title">Mindz</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" style="gap: 32px; font-size: 14px; font-weight: 500; color: #d4d4d8;">
+        <a href="#features" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Features</a>
+        <a href="#how-it-works" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">How It Works</a>
+        <a href="#intelligence" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Intelligence</a>
+        <a href="#competitor-flow" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Pipeline</a>
+        <a href="#archive" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Archive</a>
+        <a href="#pricing" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#d4d4d8'">Pricing</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="desktop-actions" style="gap: 14px;">
+        <div id="auth-actions" style="display: flex; align-items: center; gap: 12px;">
+          <a href="/login" style="font-size: 14px; font-weight: 600; color: #d4d4d8; text-decoration: none; padding: 8px 16px; border-radius: 8px; transition: background-color 0.15s;" onmouseover="this.style.color='#ffffff'; this.style.backgroundColor='#18181b'" onmouseout="this.style.color='#d4d4d8'; this.style.backgroundColor='transparent'">
+            Log in
+          </a>
+          <a href="/signup" style="font-size: 14px; font-weight: 700; color: #000000; background: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(255,255,255,0.1); transition: transform 0.15s, background-color 0.15s;" onmouseover="this.style.backgroundColor='#f4f4f5'; this.style.transform='translateY(-1px)'" onmouseout="this.style.backgroundColor='#ffffff'; this.style.transform='none'">
+            Get Started
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-toggle" type="button" class="mobile-menu-btn" style="background: transparent; border: none; padding: 8px; border-radius: 8px; color: #a1a1aa; cursor: pointer;" aria-label="Toggle Menu">
+        <svg id="menu-open-icon" xmlns="http://www.w3.org/2000/svg" style="width: 26px; height: 26px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="menu-close-icon" xmlns="http://www.w3.org/2000/svg" style="width: 26px; height: 26px; display: none;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" style="border-top: 1px solid #27272a; background: #09090b; padding: 16px 24px 24px 24px;">
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+        <a href="#features" class="mobile-nav-link" style="color: #d4d4d8; text-decoration: none; font-size: 16px; font-weight: 500; padding: 6px 0;">Features</a>
+        <a href="#how-it-works" class="mobile-nav-link" style="color: #d4d4d8; text-decoration: none; font-size: 16px; font-weight: 500; padding: 6px 0;">How It Works</a>
+        <a href="#intelligence" class="mobile-nav-link" style="color: #d4d4d8; text-decoration: none; font-size: 16px; font-weight: 500; padding: 6px 0;">Intelligence</a>
+        <a href="#competitor-flow" class="mobile-nav-link" style="color: #d4d4d8; text-decoration: none; font-size: 16px; font-weight: 500; padding: 6px 0;">Pipeline</a>
+        <a href="#archive" class="mobile-nav-link" style="color: #d4d4d8; text-decoration: none; font-size: 16px; font-weight: 500; padding: 6px 0;">Archive</a>
+        <a href="#pricing" class="mobile-nav-link" style="color: #d4d4d8; text-decoration: none; font-size: 16px; font-weight: 500; padding: 6px 0;">Pricing</a>
+      </div>
+      <div id="mobile-auth-actions" style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #27272a;">
+        <a href="/login" style="display: block; text-align: center; padding: 12px; border-radius: 10px; background: #18181b; border: 1px solid #27272a; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600;">
+          Log in
+        </a>
+        <a href="/signup" style="display: block; text-align: center; padding: 12px; border-radius: 10px; background: #ffffff; color: #000000; text-decoration: none; font-size: 14px; font-weight: 700;">
+          Get Started Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 2. HERO SECTION                                                           -->
+  <!-- ========================================================================= -->
+  <section class="bg-grid-texture glow-hero" style="padding-top: 80px; padding-bottom: 100px; text-align: center; position: relative;">
+    <div class="landing-container" style="position: relative; z-index: 10;">
+      
+      <!-- Trust Status Pill & Headlines -->
+      <div class="reveal-on-scroll">
+        <div style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px; border-radius: 9999px; background: rgba(24, 24, 27, 0.85); border: 1px solid #27272a; margin-bottom: 32px; box-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+          <span class="pulse-ring-indicator" style="width: 8px; height: 8px; border-radius: 9999px; background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.8); display: inline-block;"></span>
+          <span class="font-mono" style="font-size: 12px; font-weight: 600; letter-spacing: 0.05em; color: #e4e4e7; text-transform: uppercase;">Hourly Store &amp; Competitor Intelligence</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 style="font-size: clamp(2.4rem, 5.5vw, 4.25rem); font-weight: 900; letter-spacing: -0.035em; color: #ffffff; line-height: 1.12; max-width: 980px; margin-left: auto; margin-right: auto; margin-bottom: 24px;">
+          Turn Store Data Into <br/>
+          <span class="gradient-hero-title">Your Next Move.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p style="font-size: clamp(1rem, 2vw, 1.25rem); color: #a1a1aa; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.6; margin-bottom: 40px; font-weight: 400;">
+          Monitor your store, track competitors, detect meaningful changes, and let AI turn market signals into clear growth and strategy decisions.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-bottom: 72px;">
+          <a href="/dashboard" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #ffffff; color: #000000; font-size: 16px; font-weight: 700; padding: 14px 32px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 20px rgba(255,255,255,0.15); transition: transform 0.15s, background-color 0.15s;" onmouseover="this.style.backgroundColor='#f4f4f5'; this.style.transform='translateY(-2px)'" onmouseout="this.style.backgroundColor='#ffffff'; this.style.transform='none'">
+            Enter Demo
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+          <a href="#how-it-works" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: rgba(24, 24, 27, 0.9); color: #fafafa; font-size: 16px; font-weight: 600; padding: 14px 28px; border-radius: 12px; border: 1px solid #27272a; text-decoration: none; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#27272a'" onmouseout="this.style.backgroundColor='rgba(24, 24, 27, 0.9)'">
+            See How It Works
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px; color: #a1a1aa;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ========================================================================= -->
+      <!-- 3. HERO PRODUCT VISUAL (Realistic Dashboard UI Mockup)                    -->
+      <!-- ========================================================================= -->
+      <div class="reveal-on-scroll" style="position: relative; max-width: 1040px; margin-left: auto; margin-right: auto; text-align: left;">
+        
+        <!-- Ambient Glow -->
+        <div style="position: absolute; inset: -8px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(168, 85, 247, 0.25)); filter: blur(24px); border-radius: 24px; opacity: 0.7; pointer-events: none;"></div>
+        
+        <div style="position: relative; border-radius: 20px; background: #0c0c0e; border: 1px solid rgba(63, 63, 70, 0.6); box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9); overflow: hidden;">
+          
+          <!-- Mockup Window Bar -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #27272a; background: #18181b;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="width: 11px; height: 11px; border-radius: 9999px; background: #3f3f46; display: inline-block;"></span>
+              <span style="width: 11px; height: 11px; border-radius: 9999px; background: #3f3f46; display: inline-block;"></span>
+              <span style="width: 11px; height: 11px; border-radius: 9999px; background: #3f3f46; display: inline-block;"></span>
+              <span class="font-mono" style="margin-left: 12px; font-size: 12px; color: #a1a1aa;">app.merchmindz.com/dashboard</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="font-mono" style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); font-size: 11px; color: #34d399;">
+                <span style="width: 6px; height: 6px; border-radius: 9999px; background: #34d399; display: inline-block;"></span> Pipeline Active
+              </span>
+              <span class="font-mono" style="font-size: 11px; color: #71717a;">Crawl: Hourly (1h)</span>
+            </div>
+          </div>
+
+          <!-- Mockup Inner Content -->
+          <div style="padding: 24px; background: #09090b; display: flex; flex-direction: column; gap: 20px;">
+            
+            <!-- Metric Stats Row -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+              <div style="background: #18181b; border: 1px solid #27272a; padding: 16px; border-radius: 12px;">
+                <p style="font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.05em;">Tracked Stores</p>
+                <p style="font-size: 26px; font-weight: 900; color: #ffffff; margin-top: 4px;">4 <span style="font-size: 13px; font-weight: 400; color: #a1a1aa;">Nodes</span></p>
+                <p class="font-mono" style="font-size: 11px; color: #34d399; margin-top: 2px;">● Store + 3 Competitors</p>
+              </div>
+              <div style="background: #18181b; border: 1px solid #27272a; padding: 16px; border-radius: 12px;">
+                <p style="font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.05em;">Catalog SKUs</p>
+                <p style="font-size: 26px; font-weight: 900; color: #ffffff; margin-top: 4px;">142 <span style="font-size: 13px; font-weight: 400; color: #a1a1aa;">Variants</span></p>
+                <p class="font-mono" style="font-size: 11px; color: #a1a1aa; margin-top: 2px;">Automated diff active</p>
+              </div>
+              <div style="background: #18181b; border: 1px solid #27272a; padding: 16px; border-radius: 12px;">
+                <p style="font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.05em;">Meaningful Signals</p>
+                <p style="font-size: 26px; font-weight: 900; color: #818cf8; margin-top: 4px;">2 <span style="font-size: 13px; font-weight: 400; color: #a1a1aa;">Detected</span></p>
+                <p class="font-mono" style="font-size: 11px; color: #a5b4fc; margin-top: 2px;">AI briefs updated</p>
+              </div>
+              <div style="background: #18181b; border: 1px solid #27272a; padding: 16px; border-radius: 12px;">
+                <p style="font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.05em;">Stock Runway</p>
+                <p style="font-size: 26px; font-weight: 900; color: #34d399; margin-top: 4px;">Secure</p>
+                <p class="font-mono" style="font-size: 11px; color: #a1a1aa; margin-top: 2px;">Estimated 24 days</p>
+              </div>
+            </div>
+
+            <!-- Primary AI Brief Card -->
+            <div style="border-left: 4px solid #6366f1; background: #18181b; border-radius: 14px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; color: #818cf8;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+                  </svg>
+                  <h3 style="font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">AI Daily Growth Brief</h3>
+                  <span class="font-mono" style="padding: 2px 8px; border-radius: 4px; background: rgba(99, 102, 241, 0.15); color: #818cf8; font-size: 11px; border: 1px solid rgba(99, 102, 241, 0.3);">Event Triggered</span>
+                </div>
+                <span class="font-mono" style="font-size: 12px; color: #a1a1aa;">Sep 10, 2026</span>
+              </div>
+              <p style="font-size: 14px; color: #d4d4d8; line-height: 1.6;">
+                <strong style="color: #ffffff;">Competitor A</strong> discounted their primary matched apparel line by <span style="color: #fbbf24; font-weight: 700;">-14%</span> ($58.00 &rarr; $49.99). Your inventory velocity remains stable.
+              </p>
+              <div style="padding-top: 12px; border-top: 1px solid #27272a; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px;">
+                <span style="color: #a1a1aa;"><strong style="color: #f4f4f5;">Recommended Action:</strong> Maintain catalog margin; promote bundle free shipping rather than direct price matching.</span>
+                <span class="font-mono" style="font-size: 12px; color: #818cf8; font-weight: 700;">Priority: HIGH &rarr;</span>
+              </div>
+            </div>
+
+            <!-- Two Sub-Panels -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+              <!-- Live Competitor Movement -->
+              <div style="background: rgba(24, 24, 27, 0.85); border: 1px solid #27272a; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <h4 style="font-size: 13px; font-weight: 700; color: #e4e4e7; display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 8px; height: 8px; border-radius: 9999px; background: #fbbf24; display: inline-block;"></span> Recent Competitive Shifts
+                  </h4>
+                  <span class="font-mono" style="font-size: 11px; color: #71717a;">Hourly Diff</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; background: #09090b; border: 1px solid #27272a;">
+                    <span style="color: #d4d4d8;">Competitor B &mdash; Oxford Classic</span>
+                    <span class="font-mono" style="color: #f87171; font-weight: 700;">Out of Stock</span>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; background: #09090b; border: 1px solid #27272a;">
+                    <span style="color: #d4d4d8;">Competitor C &mdash; Canvas Weekender</span>
+                    <span class="font-mono" style="color: #818cf8; font-weight: 700;">Price: +$12.00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Strategy Brief Snippet -->
+              <div style="background: rgba(24, 24, 27, 0.85); border: 1px solid #27272a; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <h4 style="font-size: 13px; font-weight: 700; color: #e4e4e7; display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 8px; height: 8px; border-radius: 9999px; background: #c084fc; display: inline-block;"></span> AI Strategy Brief
+                  </h4>
+                  <span class="font-mono" style="font-size: 11px; color: #c084fc;">Action Plan</span>
+                </div>
+                <p style="font-size: 13px; color: #a1a1aa; line-height: 1.5;">
+                  Capitalize on Competitor B's stockout by running targeted search ads on your identical in-stock SKU for the next 48 hours.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 4. PROBLEM SECTION                                                        -->
+  <!-- ========================================================================= -->
+  <section style="padding-top: 100px; padding-bottom: 100px; border-top: 1px solid rgba(39, 39, 42, 0.8); background: #0c0c0e;">
+    <div class="landing-container">
+      
+      <!-- Section Header -->
+      <div class="reveal-on-scroll" style="text-align: center; max-width: 780px; margin-left: auto; margin-right: auto; margin-bottom: 64px;">
+        <p class="font-mono" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; margin-bottom: 12px;">The Problem</p>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.03em; color: #ffffff; line-height: 1.2; margin-bottom: 18px;">
+          Your market changes every day. <br/>
+          <span class="gradient-subtle-title">Your decisions should too.</span>
+        </h2>
+        <p style="font-size: 16px; color: #a1a1aa; line-height: 1.6;">
+          Store owners shouldn't have to manually check competitor websites, compare prices, watch product availability, identify important changes, and figure out what those changes mean.
+        </p>
+      </div>
+
+      <!-- 3 Problem Cards -->
+      <div class="grid-3-col">
+        
+        <!-- Card 1 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-1" style="padding: 32px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); display: flex; align-items: center; justify-content: center; color: #f87171;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Too much manual monitoring</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Opening dozens of competitor tabs, checking product prices variant by variant, and maintaining messy spreadsheets drains hours every week without giving you the full picture.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-2" style="padding: 32px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.25); display: flex; align-items: center; justify-content: center; color: #fbbf24;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Important changes get missed</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Competitor price drops, stealth weekend promotions, catalog removals, and inventory stockouts develop quickly between manual checks. By the time you notice, the revenue opportunity has passed.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-3" style="padding: 32px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); display: flex; align-items: center; justify-content: center; color: #818cf8;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Raw data doesn't tell you what to do</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Data alone is noise. Knowing that a price shifted by $4 doesn't answer whether you should match it, raise your prices, preserve margins, or bundle accessories.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 5. HOW IT WORKS                                                           -->
+  <!-- ========================================================================= -->
+  <section id="how-it-works" class="glow-section" style="padding-top: 100px; padding-bottom: 100px; border-top: 1px solid rgba(39, 39, 42, 0.8); background: #09090b;">
+    <div class="landing-container">
+      
+      <!-- Section Header -->
+      <div class="reveal-on-scroll" style="text-align: center; max-width: 780px; margin-left: auto; margin-right: auto; margin-bottom: 64px;">
+        <p class="font-mono" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; margin-bottom: 12px;">Workflow</p>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.03em; color: #ffffff; line-height: 1.2; margin-bottom: 18px;">
+          From market signals to <br/>
+          <span class="gradient-hero-title">clear decisions.</span>
+        </h2>
+        <p style="font-size: 16px; color: #a1a1aa; line-height: 1.6;">
+          The system continuously collects and compares store and competitor information, isolating genuine business movements so only meaningful changes trigger AI analysis.
+        </p>
+      </div>
+
+      <!-- 4-Step Process Flow -->
+      <div class="grid-4-col">
+        
+        <!-- Step 1 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-1" style="padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+          <div class="font-mono step-num" style="font-size: 32px; font-weight: 900; color: rgba(129, 140, 248, 0.35); transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);">01</div>
+          <h3 style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Connect your store</h3>
+          <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">
+            Add your store catalog and specify the competitor domains you want to track. The system automatically indexes your product catalog and matches identical variants.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-2" style="padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+          <div class="font-mono step-num" style="font-size: 32px; font-weight: 900; color: rgba(129, 140, 248, 0.35); transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);">02</div>
+          <h3 style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Monitor your market</h3>
+          <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">
+            Automated crawlers run hourly, tracking prices, catalog updates, stock availability, and inventory runway without requiring manual intervention.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-3" style="padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+          <div class="font-mono step-num" style="font-size: 32px; font-weight: 900; color: rgba(129, 140, 248, 0.35); transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);">03</div>
+          <h3 style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Detect meaningful changes</h3>
+          <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">
+            Intelligent diffing filters out routine snapshot timestamps. Only genuine business movements—like price cuts, stockouts, or catalog shifts—are escalated.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="panel-card-hover highlight-card reveal-on-scroll stagger-4" style="padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid rgba(99, 102, 241, 0.45);">
+          <div class="font-mono step-num" style="font-size: 32px; font-weight: 900; color: #818cf8; transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);">04</div>
+          <h3 style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Get AI recommendations</h3>
+          <p style="font-size: 13px; color: #a1a1aa; line-height: 1.6;">
+            Receive prioritized AI Daily Growth Briefs and Strategy Briefs that distill complex market movements into specific, high-impact tactical actions.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 6. CORE FEATURES                                                          -->
+  <!-- ========================================================================= -->
+  <section id="features" style="padding-top: 100px; padding-bottom: 100px; border-top: 1px solid rgba(39, 39, 42, 0.8); background: #0c0c0e;">
+    <div class="landing-container">
+      
+      <!-- Section Header -->
+      <div class="reveal-on-scroll" style="text-align: center; max-width: 780px; margin-left: auto; margin-right: auto; margin-bottom: 64px;">
+        <p class="font-mono" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; margin-bottom: 12px;">Platform Capabilities</p>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.03em; color: #ffffff; line-height: 1.2; margin-bottom: 18px;">
+          Engineered for e-commerce operators.
+        </h2>
+        <p style="font-size: 16px; color: #a1a1aa; line-height: 1.6;">
+          Comprehensive competitive intelligence tools designed to give you an unfair advantage in fast-moving online retail.
+        </p>
+      </div>
+
+      <!-- 6 Core Feature Cards -->
+      <div class="grid-3-col">
+        
+        <!-- Feature 1 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-1" style="padding: 32px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); display: flex; align-items: center; justify-content: center; color: #818cf8;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Store Intelligence</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Monitor products, pricing, catalog information, inventory stock runways, and other critical internal store signals through automated hourly cycles.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-2" style="padding: 32px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); display: flex; align-items: center; justify-content: center; color: #818cf8;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Competitor Intelligence</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Track competitor stores and understand important changes in their product lines, price positioning, and SKU availability.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-3" style="padding: 32px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); display: flex; align-items: center; justify-content: center; color: #818cf8;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">Meaningful Change Detection</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Separate real business changes from ordinary hourly crawl activity so unnecessary noise and redundant AI calls are eliminated.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-4" style="padding: 32px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); display: flex; align-items: center; justify-content: center; color: #818cf8;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">AI Daily Growth Brief</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Turn current store and market signals into a concise daily business intelligence summary highlighting what changed, what matters, and what to watch.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-5" style="padding: 32px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); display: flex; align-items: center; justify-content: center; color: #818cf8;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">AI Strategy Brief</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Transform important competitive and business shifts into prioritized strategic recommendations with actionable, high-conviction next steps.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="panel-card-hover reveal-on-scroll stagger-6" style="padding: 32px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); display: flex; align-items: center; justify-content: center; color: #818cf8;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+            </svg>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">7-Day Intelligence Archive</h3>
+          <p style="font-size: 14px; color: #a1a1aa; line-height: 1.6;">
+            Keep generated intelligence permanently available as immutable historical briefs across a rolling 7-calendar-day window, preserving multiple briefs per date.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 7. AI INTELLIGENCE SECTION                                                -->
+  <!-- ========================================================================= -->
+  <section id="intelligence" style="padding-top: 100px; padding-bottom: 100px; border-top: 1px solid rgba(39, 39, 42, 0.8); background: #09090b;">
+    <div class="landing-container">
+      
+      <!-- Section Header -->
+      <div class="reveal-on-scroll" style="text-align: center; max-width: 780px; margin-left: auto; margin-right: auto; margin-bottom: 64px;">
+        <p class="font-mono" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; margin-bottom: 12px;">AI Intelligence Engine</p>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.03em; color: #ffffff; line-height: 1.2; margin-bottom: 18px;">
+          Don't just see what changed. <br/>
+          <span class="gradient-hero-title">Understand what it means.</span>
+        </h2>
+        <p style="font-size: 16px; color: #a1a1aa; line-height: 1.6;">
+          MerchMindz analyzes meaningful changes in your store and competitive environment and turns them into prioritized intelligence, so you can spend less time interpreting data and more time acting on it.
+        </p>
+      </div>
+
+      <!-- Two Visual Intelligence Cards -->
+      <div class="grid-2-col">
+        
+        <!-- Intelligence Card 1: Daily Growth Brief -->
+        <div class="panel-card reveal-on-scroll stagger-1" style="border-left: 4px solid #6366f1; padding: 36px; display: flex; flex-direction: column; gap: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #27272a; padding-bottom: 16px;">
+            <div>
+              <span class="font-mono" style="font-size: 12px; color: #818cf8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Executive Operational Briefing</span>
+              <h3 style="font-size: 24px; font-weight: 900; color: #ffffff; margin-top: 4px; letter-spacing: -0.02em;">AI Daily Growth Brief</h3>
+            </div>
+            <span class="font-mono" style="font-size: 12px; color: #d4d4d8; background: #18181b; padding: 4px 12px; border-radius: 9999px; border: 1px solid #27272a;">Daily Digest</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="background: rgba(12, 12, 14, 0.9); border: 1px solid #27272a; border-radius: 12px; padding: 16px;">
+              <h4 style="font-size: 12px; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="width: 6px; height: 6px; border-radius: 9999px; background: #818cf8; display: inline-block;"></span> What changed?
+              </h4>
+              <p style="font-size: 13px; color: #d4d4d8; line-height: 1.5;">
+                Competitor catalog movements, price increases/decreases on matched SKUs, and newly discovered competitor products since last cycle.
+              </p>
+            </div>
+
+            <div style="background: rgba(12, 12, 14, 0.9); border: 1px solid #27272a; border-radius: 12px; padding: 16px;">
+              <h4 style="font-size: 12px; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="width: 6px; height: 6px; border-radius: 9999px; background: #818cf8; display: inline-block;"></span> What matters?
+              </h4>
+              <p style="font-size: 13px; color: #d4d4d8; line-height: 1.5;">
+                Direct impact on your conversion rates, margin erosion risk, and immediate opportunities where competitors are out of stock.
+              </p>
+            </div>
+
+            <div style="background: rgba(12, 12, 14, 0.9); border: 1px solid #27272a; border-radius: 12px; padding: 16px;">
+              <h4 style="font-size: 12px; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="width: 6px; height: 6px; border-radius: 9999px; background: #818cf8; display: inline-block;"></span> What should you watch?
+              </h4>
+              <p style="font-size: 13px; color: #d4d4d8; line-height: 1.5;">
+                Emerging trends in inventory depletion rates, competitor discount patterns, and high-velocity catalog additions.
+              </p>
+            </div>
+          </div>
+
+          <p class="font-mono" style="font-size: 11px; color: #71717a; font-style: italic;">
+            * Generated when daily market dynamics shift, avoiding redundant alerts when conditions remain steady.
+          </p>
+        </div>
+
+        <!-- Intelligence Card 2: Strategy Brief -->
+        <div class="panel-card reveal-on-scroll stagger-2" style="border-left: 4px solid #a855f7; padding: 36px; display: flex; flex-direction: column; gap: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #27272a; padding-bottom: 16px;">
+            <div>
+              <span class="font-mono" style="font-size: 12px; color: #c084fc; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Strategic Decision Engine</span>
+              <h3 style="font-size: 24px; font-weight: 900; color: #ffffff; margin-top: 4px; letter-spacing: -0.02em;">AI Strategy Brief</h3>
+            </div>
+            <span class="font-mono" style="font-size: 12px; color: #d4d4d8; background: #18181b; padding: 4px 12px; border-radius: 9999px; border: 1px solid #27272a;">Action Plan</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="background: rgba(12, 12, 14, 0.9); border: 1px solid #27272a; border-radius: 12px; padding: 16px;">
+              <h4 style="font-size: 12px; font-weight: 800; color: #e9d5ff; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="width: 6px; height: 6px; border-radius: 9999px; background: #c084fc; display: inline-block;"></span> What is the competitive signal?
+              </h4>
+              <p style="font-size: 13px; color: #d4d4d8; line-height: 1.5;">
+                Macro shift in competitor positioning, category-wide pricing adjustments, or supply chain stockouts across matched collections.
+              </p>
+            </div>
+
+            <div style="background: rgba(12, 12, 14, 0.9); border: 1px solid #27272a; border-radius: 12px; padding: 16px;">
+              <h4 style="font-size: 12px; font-weight: 800; color: #e9d5ff; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="width: 6px; height: 6px; border-radius: 9999px; background: #c084fc; display: inline-block;"></span> Why does it matter?
+              </h4>
+              <p style="font-size: 13px; color: #d4d4d8; line-height: 1.5;">
+                Structural assessment of customer willingness-to-pay and whether price cuts signal margin defense or aggressive loss-leader acquisition.
+              </p>
+            </div>
+
+            <div style="background: rgba(12, 12, 14, 0.9); border: 1px solid #27272a; border-radius: 12px; padding: 16px;">
+              <h4 style="font-size: 12px; font-weight: 800; color: #e9d5ff; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="width: 6px; height: 6px; border-radius: 9999px; background: #c084fc; display: inline-block;"></span> What should you do next?
+              </h4>
+              <p style="font-size: 13px; color: #d4d4d8; line-height: 1.5;">
+                Prioritized, concrete execution steps (e.g. increase ad spend on in-stock variants, adjust bundle pricing, or renegotiate supplier margins).
+              </p>
+            </div>
+          </div>
+
+          <p class="font-mono" style="font-size: 11px; color: #71717a; font-style: italic;">
+            * Triggered on meaningful business events, providing strategic clarity when decisions count.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 8. ARCHITECTURE / DATA PIPELINE SECTION                                   -->
+  <!-- ========================================================================= -->
+  <section id="competitor-flow" style="padding-top: 100px; padding-bottom: 100px; border-top: 1px solid rgba(39, 39, 42, 0.8); background: #0c0c0e;">
+    <div class="landing-container">
+      
+      <!-- Section Header -->
+      <div class="reveal-on-scroll" style="text-align: center; max-width: 780px; margin-left: auto; margin-right: auto; margin-bottom: 64px;">
+        <p class="font-mono" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; margin-bottom: 12px;">Continuous Data Pipeline</p>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.03em; color: #ffffff; line-height: 1.2; margin-bottom: 18px;">
+          How market data becomes action.
+        </h2>
+        <p style="font-size: 16px; color: #a1a1aa; line-height: 1.6;">
+          An automated, multi-tiered pipeline that connects raw store snapshots to high-conviction strategic execution.
+        </p>
+      </div>
+
+      <!-- Architecture Flow Graphic -->
+      <div class="panel-card reveal-on-scroll" style="padding: 40px; max-width: 1040px; margin-left: auto; margin-right: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
+        <div class="pipeline-grid">
+          
+          <!-- Node 1: Your Store -->
+          <div style="background: #18181b; border: 1px solid #27272a; padding: 24px; border-radius: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(99, 102, 241, 0.12); color: #818cf8; display: flex; align-items: center; justify-content: center;">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              </svg>
+            </div>
+            <h4 style="font-size: 16px; font-weight: 800; color: #ffffff;">Your Store</h4>
+            <p class="font-mono" style="font-size: 12px; color: #a1a1aa;">Catalog &amp; Inventory</p>
+          </div>
+
+          <!-- Arrow 1 -->
+          <div class="pipeline-arrow" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+            <span class="font-mono" style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #818cf8; margin-bottom: 4px;">Hourly Sync</span>
+            <div style="width: 36px; height: 36px; border-radius: 9999px; background: #18181b; border: 1px solid #27272a; display: flex; align-items: center; justify-content: center; color: #818cf8;">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Node 2: Competitor Cluster -->
+          <div style="background: #18181b; border: 1px solid #27272a; padding: 24px; border-radius: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(168, 85, 247, 0.12); color: #c084fc; display: flex; align-items: center; justify-content: center;">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+              </svg>
+            </div>
+            <h4 style="font-size: 16px; font-weight: 800; color: #ffffff;">Competitor Stores</h4>
+            <p class="font-mono" style="font-size: 12px; color: #a1a1aa;">Competitors A, B, C</p>
+          </div>
+
+          <!-- Arrow 2 -->
+          <div class="pipeline-arrow" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+            <span class="font-mono" style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #c084fc; margin-bottom: 4px;">Diff Filter</span>
+            <div style="width: 36px; height: 36px; border-radius: 9999px; background: #18181b; border: 1px solid #27272a; display: flex; align-items: center; justify-content: center; color: #c084fc;">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Node 3: AI Growth Output -->
+          <div style="background: #18181b; border: 2px solid rgba(99, 102, 241, 0.6); padding: 24px; border-radius: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(99, 102, 241, 0.25);">
+            <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(16, 185, 129, 0.12); color: #34d399; display: flex; align-items: center; justify-content: center;">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <h4 style="font-size: 16px; font-weight: 800; color: #ffffff;">Action Plan</h4>
+            <p class="font-mono" style="font-size: 12px; color: #34d399; font-weight: 700;">Prioritized Strategy</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 9. ARCHIVE / CONTINUOUS INTELLIGENCE SECTION                               -->
+  <!-- ========================================================================= -->
+  <section id="archive" style="padding-top: 100px; padding-bottom: 100px; border-top: 1px solid rgba(39, 39, 42, 0.8); background: #09090b;">
+    <div class="landing-container">
+      
+      <!-- Section Header -->
+      <div class="reveal-on-scroll" style="text-align: center; max-width: 780px; margin-left: auto; margin-right: auto; margin-bottom: 64px;">
+        <p class="font-mono" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; margin-bottom: 12px;">Historical Context</p>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.03em; color: #ffffff; line-height: 1.2; margin-bottom: 18px;">
+          Intelligence that doesn't disappear.
+        </h2>
+        <p style="font-size: 16px; color: #a1a1aa; line-height: 1.6;">
+          Every generated AI brief is preserved as an immutable historical record across a rolling 7-calendar-day window, maintaining every event timestamp even with multiple briefs on the same day.
+        </p>
+      </div>
+
+      <!-- Master-Detail 2-Column Archive Layout -->
+      <div class="panel-card reveal-on-scroll" style="max-width: 1040px; margin-left: auto; margin-right: auto; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.7);">
+        
+        <!-- Header Bar -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid #27272a; background: #18181b; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; color: #818cf8;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+            </svg>
+            <h3 style="font-size: 16px; font-weight: 800; color: #ffffff;">Brief Archive Timeline</h3>
+          </div>
+          <span class="font-mono" style="font-size: 12px; color: #d4d4d8; background: #09090b; padding: 5px 14px; border-radius: 8px; border: 1px solid #27272a;">
+            Rolling 7-Day Window: Sep 4 &mdash; Sep 10
+          </span>
+        </div>
+
+        <!-- 2-Column Master-Detail Layout -->
+        <div class="archive-layout">
+          
+          <!-- Left Column: Archive Timeline (34% width) -->
+          <div class="archive-sidebar font-mono" style="font-size: 12px; display: flex; flex-direction: column; gap: 16px;">
+            
+            <!-- Date Group 1: Sep 10 (Today - Multiple Briefs) -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; color: #ffffff; font-weight: 700; padding: 6px 10px; background: #18181b; border-radius: 8px;">
+                <span style="display: flex; align-items: center; gap: 6px;">
+                  <span style="width: 6px; height: 6px; border-radius: 9999px; background: #818cf8; display: inline-block;"></span> Sep 10 (Today)
+                </span>
+                <span style="font-size: 10px; color: #818cf8; background: rgba(99, 102, 241, 0.15); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(99, 102, 241, 0.3);">3 Briefs</span>
+              </div>
+              <div style="padding-left: 12px; display: flex; flex-direction: column; gap: 4px;">
+                <div style="padding: 8px 12px; border-radius: 8px; background: #6366f1; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                  <span>● 05:04 PM</span>
+                  <span style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; color: #e0e7ff;">Latest</span>
+                </div>
+                <div style="padding: 8px 12px; border-radius: 8px; color: #a1a1aa; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#18181b'; this.style.color='#ffffff'" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#a1a1aa'">
+                  <span>• 04:47 PM</span>
+                  <span style="font-size: 9px; color: #71717a;">Event</span>
+                </div>
+                <div style="padding: 8px 12px; border-radius: 8px; color: #a1a1aa; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#18181b'; this.style.color='#ffffff'" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#a1a1aa'">
+                  <span>• 03:22 PM</span>
+                  <span style="font-size: 9px; color: #71717a;">Event</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Date Group 2: Sep 9 -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; color: #a1a1aa; font-weight: 600; padding: 4px 10px;">
+                <span>Sep 9</span>
+                <span style="font-size: 10px; color: #71717a;">1 Brief</span>
+              </div>
+              <div style="padding-left: 12px;">
+                <div style="padding: 8px 12px; border-radius: 8px; color: #a1a1aa; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#18181b'; this.style.color='#ffffff'" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#a1a1aa'">
+                  <span>• 07:38 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Date Group 3: Sep 8 -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; color: #a1a1aa; font-weight: 600; padding: 4px 10px;">
+                <span>Sep 8</span>
+                <span style="font-size: 10px; color: #71717a;">1 Brief</span>
+              </div>
+              <div style="padding-left: 12px;">
+                <div style="padding: 8px 12px; border-radius: 8px; color: #a1a1aa; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#18181b'; this.style.color='#ffffff'" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#a1a1aa'">
+                  <span>• 10:33 AM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rolling Archive Remainder -->
+            <div style="padding-top: 12px; border-top: 1px solid #27272a; display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: #71717a; padding-left: 10px; padding-right: 10px;">
+              <div style="display: flex; justify-content: space-between;"><span>Sep 7</span><span>Archived</span></div>
+              <div style="display: flex; justify-content: space-between;"><span>Sep 6</span><span>Archived</span></div>
+              <div style="display: flex; justify-content: space-between;"><span>Sep 5</span><span>Archived</span></div>
+              <div style="display: flex; justify-content: space-between;"><span>Sep 4</span><span>Archived</span></div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Selected Brief Detail (66% width) -->
+          <div class="archive-detail">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #27272a; padding-bottom: 16px;">
+                <div>
+                  <h4 style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">AI Daily Growth Brief &mdash; Sep 10, 2026</h4>
+                  <p class="font-mono" style="font-size: 12px; color: #a1a1aa; margin-top: 2px;">Snapshot timestamp: 05:04 PM UTC &bull; Status: Immutable</p>
+                </div>
+                <span class="font-mono" style="padding: 4px 10px; border-radius: 6px; background: rgba(99, 102, 241, 0.12); color: #818cf8; font-size: 12px; font-weight: 700; border: 1px solid rgba(99, 102, 241, 0.25);">
+                  Event: Price Shift
+                </span>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 16px; font-size: 14px; color: #d4d4d8; line-height: 1.6;">
+                <p>
+                  <strong style="color: #ffffff;">Executive Summary:</strong> Meaningful price cuts were detected on 3 matched apparel SKUs from Competitor A. Your store inventory runway is strong at 24 days.
+                </p>
+                <div style="padding: 16px; border-radius: 12px; background: #0c0c0e; border: 1px solid #27272a; display: flex; flex-direction: column; gap: 8px;">
+                  <span style="font-size: 13px; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 6px; height: 6px; border-radius: 9999px; background: #34d399; display: inline-block;"></span> Preserved Strategic Guidance
+                  </span>
+                  <p style="font-size: 13px; color: #a1a1aa; line-height: 1.5;">
+                    Do not engage in race-to-the-bottom price discounting. Highlight product durability and faster delivery timelines on hero landing banners.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Rolling Retention Notice -->
+            <div style="margin-top: 24px; padding: 14px; border-radius: 10px; background: #0c0c0e; border: 1px solid #27272a; font-size: 12px; color: #a1a1aa; display: flex; align-items: center; gap: 10px;">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px; color: #818cf8; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>When <strong>Sep 11</strong> arrives, Sep 4 automatically rolls off and the active window becomes <strong>Sep 5–11</strong>.</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 10. PRICING SECTION                                                       -->
+  <!-- ========================================================================= -->
+  <section id="pricing" style="padding-top: 100px; padding-bottom: 100px; border-top: 1px solid rgba(39, 39, 42, 0.8); background: #0c0c0e;">
+    <div class="landing-container">
+      
+      <!-- Section Header -->
+      <div class="reveal-on-scroll" style="text-align: center; max-width: 780px; margin-left: auto; margin-right: auto; margin-bottom: 64px;">
+        <p class="font-mono" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #818cf8; margin-bottom: 12px;">Transparent Plans</p>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.03em; color: #ffffff; line-height: 1.2; margin-bottom: 18px;">
+          Simple pricing for ambitious stores.
+        </h2>
+        <p style="font-size: 16px; color: #a1a1aa; line-height: 1.6;">
+          No hidden fees. Full access to automated crawling, change diffing, and AI strategy briefs.
+        </p>
+      </div>
+
+      <!-- Pricing Cards -->
+      <div id="pricing-grid" class="grid-3-col" style="max-width: 1140px; margin-left: auto; margin-right: auto; align-items: stretch;">
+        
+        <!-- Base Plan -->
+        <div class="panel-card reveal-on-scroll stagger-1" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;">
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div>
+              <span class="font-mono" style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #a1a1aa; letter-spacing: 0.05em;">Starter Intelligence</span>
+              <h3 style="font-size: 22px; font-weight: 800; color: #ffffff; margin-top: 2px;">Base Plan</h3>
+              <p style="font-size: 13px; color: #a1a1aa; margin-top: 4px;">Essential automated competitor tracking and daily strategy for single stores.</p>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 6px; color: #ffffff;">
+              <span style="font-size: 44px; font-weight: 900; letter-spacing: -0.03em;">$19</span>
+              <span class="font-mono" style="font-size: 14px; color: #a1a1aa;">/ month</span>
+            </div>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid #27272a; font-size: 13px; color: #d4d4d8;">
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>1</strong> Daily Growth Brief / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>2</strong> Daily Brief manual refreshes / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>2</strong> AI Strategy Briefs / week
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>6</strong> AI Chat messages / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                Hourly Automated Crawl &amp; Diff Cycles
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                7-Day Immutable Brief Archive
+              </li>
+            </ul>
+          </div>
+          <a href="/signup?plan=base" style="display: block; text-align: center; padding: 13px; border-radius: 10px; background: #18181b; border: 1px solid #27272a; color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#27272a'" onmouseout="this.style.backgroundColor='#18181b'">
+            Get Started with Base
+          </a>
+        </div>
+
+        <!-- Pro Plan (Most Popular) -->
+        <div class="panel-card reveal-on-scroll stagger-2" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; border: 2px solid #6366f1; position: relative; box-shadow: 0 16px 40px rgba(99, 102, 241, 0.25);">
+          <div style="position: absolute; top: -13px; right: 20px; padding: 3px 12px; border-radius: 9999px; background: #6366f1; color: #ffffff; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 4px 12px rgba(99,102,241,0.4);">
+            Most Popular
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div>
+              <span class="font-mono" style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #818cf8; letter-spacing: 0.05em;">High-Growth Scale</span>
+              <h3 style="font-size: 22px; font-weight: 800; color: #ffffff; margin-top: 2px;">Pro Plan</h3>
+              <p style="font-size: 13px; color: #a1a1aa; margin-top: 4px;">Expanded AI generation capacity and deeper real-time competitive analysis.</p>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 6px; color: #ffffff;">
+              <span style="font-size: 44px; font-weight: 900; letter-spacing: -0.03em;">$49</span>
+              <span class="font-mono" style="font-size: 14px; color: #a1a1aa;">/ month</span>
+            </div>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid #27272a; font-size: 13px; color: #d4d4d8;">
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>1</strong> Daily Growth Brief / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>6</strong> Daily Brief manual refreshes / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>6</strong> AI Strategy Briefs / week
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>25</strong> AI Chat messages / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                Hourly Automated Crawl &amp; Diff Cycles
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                Priority Operational Alerts
+              </li>
+            </ul>
+          </div>
+          <a href="/signup?plan=pro" style="display: block; text-align: center; padding: 13px; border-radius: 10px; background: #ffffff; color: #000000; font-size: 14px; font-weight: 800; text-decoration: none; box-shadow: 0 4px 14px rgba(255,255,255,0.15); transition: background-color 0.15s, transform 0.15s;" onmouseover="this.style.backgroundColor='#f4f4f5'; this.style.transform='translateY(-1px)'" onmouseout="this.style.backgroundColor='#ffffff'; this.style.transform='none'">
+            Get Started with Pro
+          </a>
+        </div>
+
+        <!-- Lifetime Plan (7-Day Launch Offer) -->
+        <div id="lifetime-card" class="panel-card reveal-on-scroll stagger-3" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; border: 1px solid rgba(168, 85, 247, 0.6); position: relative; background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.12), rgba(18, 18, 22, 0.8) 70%);">
+          <div style="position: absolute; top: -13px; right: 20px; padding: 3px 12px; border-radius: 9999px; background: linear-gradient(135deg, #a855f7, #ec4899); color: #ffffff; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 4px 12px rgba(168,85,247,0.4);">
+            7-Day Launch Offer
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div>
+              <span class="font-mono" style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #c084fc; letter-spacing: 0.05em;">Launch Exclusive</span>
+              <h3 style="font-size: 22px; font-weight: 800; color: #ffffff; margin-top: 2px;">Lifetime Plan</h3>
+              <p style="font-size: 13px; color: #a1a1aa; margin-top: 4px;">Pay once and secure permanent competitive intelligence access forever.</p>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 6px; color: #ffffff;">
+              <span style="font-size: 44px; font-weight: 900; letter-spacing: -0.03em;">$149</span>
+              <span class="font-mono" style="font-size: 14px; color: #c084fc; font-weight: 700;">one-time</span>
+            </div>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid #27272a; font-size: 13px; color: #d4d4d8;">
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>1</strong> Daily Growth Brief / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>4</strong> Daily Brief manual refreshes / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>4</strong> AI Strategy Briefs / week
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>15</strong> AI Chat messages / day
+              </li>
+              <li style="display: flex; align-items: center; gap: 10px;">
+                <svg style="width: 16px; height: 16px; color: #34d399; flex-shrink: 0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <strong>Permanent Lifetime Access</strong> (Never expires)
+              </li>
+            </ul>
+          </div>
+          <a href="/signup?plan=lifetime" style="display: block; text-align: center; padding: 13px; border-radius: 10px; background: linear-gradient(135deg, #9333ea, #c026d3); color: #ffffff; font-size: 14px; font-weight: 800; text-decoration: none; box-shadow: 0 4px 14px rgba(168,85,247,0.3); transition: transform 0.15s, opacity 0.15s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">
+            Get Lifetime Access
+          </a>
+        </div>
+
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 11. FINAL CTA SECTION                                                     -->
+  <!-- ========================================================================= -->
+  <section class="glow-hero" style="padding-top: 100px; padding-bottom: 120px; border-top: 1px solid rgba(39, 39, 42, 0.8); background: #09090b; text-align: center; position: relative;">
+    <div class="landing-container reveal-on-scroll" style="position: relative; z-index: 10;">
+      
+      <h2 style="font-size: clamp(2.4rem, 5vw, 3.75rem); font-weight: 900; letter-spacing: -0.035em; color: #ffffff; line-height: 1.15; max-width: 800px; margin-left: auto; margin-right: auto; margin-bottom: 20px;">
+        Stop chasing the market. <br/>
+        <span class="gradient-hero-title">Start anticipating it.</span>
+      </h2>
+
+      <p style="font-size: clamp(1rem, 2vw, 1.25rem); color: #a1a1aa; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; margin-bottom: 36px;">
+        Bring your store and competitive intelligence into one place.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px;">
+        <a href="/signup" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #ffffff; color: #000000; font-size: 16px; font-weight: 700; padding: 14px 36px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 20px rgba(255,255,255,0.15); transition: transform 0.15s, background-color 0.15s;" onmouseover="this.style.backgroundColor='#f4f4f5'; this.style.transform='translateY(-2px)'" onmouseout="this.style.backgroundColor='#ffffff'; this.style.transform='none'">
+          Get Started
+          <svg xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+        <a href="#features" style="display: inline-flex; align-items: center; justify-content: center; background: rgba(24, 24, 27, 0.9); color: #fafafa; font-size: 16px; font-weight: 600; padding: 14px 30px; border-radius: 12px; border: 1px solid #27272a; text-decoration: none; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#27272a'" onmouseout="this.style.backgroundColor='rgba(24, 24, 27, 0.9)'">
+          Explore the Platform
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 12. FOOTER                                                                -->
+  <!-- ========================================================================= -->
+  <footer style="border-top: 1px solid rgba(39, 39, 42, 0.9); background: #0c0c0e; padding-top: 48px; padding-bottom: 48px; color: #a1a1aa; font-size: 14px;">
+    <div class="landing-container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+      
+      <!-- Brand -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #a855f7); display: flex; align-items: center; justify-content: center; padding: 5px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 100%; height: 100%; color: #ffffff;">
+            <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path>
+          </svg>
+        </div>
+        <span style="font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">MerchMindz</span>
+        <span style="color: #3f3f46;">|</span>
+        <span style="font-size: 13px; color: #71717a;">E-Commerce Competitive Intelligence Platform</span>
+      </div>
+
+      <!-- Footer Navigation -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-weight: 500;">
+        <a href="#features" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#a1a1aa'">Features</a>
+        <a href="#how-it-works" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#a1a1aa'">How It Works</a>
+        <a href="#pricing" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#a1a1aa'">Pricing</a>
+        <a href="/login" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#a1a1aa'">Login</a>
+        <a href="/signup" style="color: inherit; text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#a1a1aa'">Get Started</a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="font-mono" style="font-size: 12px; color: #71717a;">
+        &copy; 2026 MerchMindz. All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Dynamic Interaction Scripts -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Mobile Menu Toggle
+      const toggleBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-open-icon');
+      const closeIcon = document.getElementById('menu-close-icon');
+
+      if (toggleBtn && mobileMenu) {
+        toggleBtn.addEventListener('click', function () {
+          const isOpen = mobileMenu.style.display === 'block';
+          if (isOpen) {
+            mobileMenu.style.display = 'none';
+            openIcon.style.display = 'block';
+            closeIcon.style.display = 'none';
+          } else {
+            mobileMenu.style.display = 'block';
+            openIcon.style.display = 'none';
+            closeIcon.style.display = 'block';
+          }
+        });
+
+        // Close drawer on link navigation
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.style.display = 'none';
+            openIcon.style.display = 'block';
+            closeIcon.style.display = 'none';
+          });
+        });
+      }
+
+      // 2. Dynamic Auth CTA (Detect if logged in)
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      const authContainer = document.getElementById('auth-actions');
+      const mobileAuthContainer = document.getElementById('mobile-auth-actions');
+
+      if (isLoggedIn) {
+        if (authContainer) {
+          authContainer.innerHTML = `
+            <a href="/dashboard" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #ffffff; background: #6366f1; text-decoration: none; padding: 10px 20px; border-radius: 10px; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35); transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#4f46e5'" onmouseout="this.style.backgroundColor='#6366f1'">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+              </svg>
+              Enter Demo
+            </a>
+          `;
+        }
+        if (mobileAuthContainer) {
+          mobileAuthContainer.innerHTML = `
+            <a href="/dashboard" style="display: block; text-align: center; padding: 12px; border-radius: 10px; background: #6366f1; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 700;">
+              Enter Demo &rarr;
+            </a>
+          `;
+        }
+      }
+
+      // 3. Dynamic Launch Offer Check
+      const API_BASE = (typeof window !== "undefined" && window.location.port === "3000") ? "" : "";
+      fetch(API_BASE + "/api/plans/launch-status")
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data && data.launchStatus) {
+            const lifetimeCard = document.getElementById("lifetime-card");
+            const pricingGrid = document.getElementById("pricing-grid");
+            if (!data.launchStatus.active) {
+              if (lifetimeCard) lifetimeCard.style.display = "none";
+              if (pricingGrid) {
+                pricingGrid.classList.remove("grid-3-col");
+                pricingGrid.classList.add("grid-2-col");
+                pricingGrid.style.maxWidth = "820px";
+              }
+            } else {
+              if (lifetimeCard) lifetimeCard.style.display = "";
+              if (pricingGrid) {
+                pricingGrid.classList.remove("grid-2-col");
+                pricingGrid.classList.add("grid-3-col");
+                pricingGrid.style.maxWidth = "1140px";
+              }
+            }
+          }
+        })
+        .catch(function () {});
+
+      // 4. Bi-Directional Scroll Reveal Observer
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealElements = document.querySelectorAll('.reveal-on-scroll');
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+            } else {
+              // When scrolling out of view, remove is-revealed so it can re-reveal when scrolling back
+              entry.target.classList.remove('is-revealed');
+            }
+          });
+        }, {
+          root: null,
+          rootMargin: '40px 0px -20px 0px',
+          threshold: 0.01
+        });
+
+        revealElements.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        // Fallback for non-supporting browsers or reduced motion
+        document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
+          el.classList.add('is-revealed');
+        });
+      }
+    })();
+  </script>
+
+
+</body>
+</html>

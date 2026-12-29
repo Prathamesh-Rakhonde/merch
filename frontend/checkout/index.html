@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head><script src="/mock-api.js"></script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout &amp; Plan Activation — MerchMindz</title>
+  <meta name="description" content="Activate your MerchMindz subscription to unlock automated competitive intelligence, change detection, and AI strategy briefs."/>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/_next/static/css/db518ff1c77bdc1b.css"/>
+
+  <!-- Razorpay Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-code: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-main);
+      background-color: #09090b;
+      color: #fafafa;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .panel-card {
+      background: rgba(18, 18, 22, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(39, 39, 42, 0.85);
+      border-radius: 18px;
+    }
+    .plan-pill {
+      cursor: pointer;
+      border: 1px solid #27272a;
+      background: #121214;
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.2s ease;
+    }
+    .plan-pill.active {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.1);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Header -->
+  <header style="border-bottom: 1px solid #27272a; padding: 20px 24px;">
+    <div style="max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+      <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <div style="width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #a855f7); display: flex; align-items: center; justify-content: center; padding: 5px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 100%; height: 100%; color: #ffffff;">
+            <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path>
+          </svg>
+        </div>
+        <span style="font-weight: 800; font-size: 18px; color: #ffffff; letter-spacing: -0.02em;">MerchMindz</span>
+      </a>
+      <span style="font-size: 13px; color: #a1a1aa;">Secure Checkout</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main style="max-width: 900px; margin: 40px auto; padding: 0 20px; flex-grow: 1; width: 100%;">
+    
+    <div style="text-align: center; margin-bottom: 36px;">
+      <h1 style="font-size: 28px; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; margin-bottom: 8px;">
+        Activate Your Subscription
+      </h1>
+      <p style="font-size: 14px; color: #a1a1aa; max-width: 520px; margin: 0 auto;">
+        Unlock automated competitor crawling, continuous change detection, AI strategy briefs, and chat.
+      </p>
+    </div>
+
+    <!-- Error/Success Alerts -->
+    <div id="alert-box" style="display: none; padding: 14px 18px; border-radius: 12px; margin-bottom: 24px; font-size: 14px; font-weight: 500;"></div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;" id="checkout-layout">
+      
+      <!-- Left: Plan Selection -->
+      <div class="panel-card" style="padding: 28px;">
+        <h2 style="font-size: 16px; font-weight: 800; color: #ffffff; margin-bottom: 18px;">1. Select Your Plan</h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          
+          <!-- Base Pill -->
+          <div id="pill-base" class="plan-pill" onclick="selectPlan('BASE')">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <strong style="font-size: 16px; color: #ffffff;">Base Plan</strong>
+              <span style="font-size: 18px; font-weight: 800; color: #ffffff;">$19<span style="font-size: 12px; color: #a1a1aa; font-weight: 400;">/mo</span></span>
+            </div>
+            <p style="font-size: 12px; color: #a1a1aa; margin: 0;">1 Daily Brief/day • 2 refreshes/day • 2 Strategy/wk • 6 Chat/day</p>
+          </div>
+
+          <!-- Pro Pill -->
+          <div id="pill-pro" class="plan-pill" onclick="selectPlan('PRO')">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <strong style="font-size: 16px; color: #ffffff;">Pro Plan</strong>
+                <span style="font-size: 9px; font-weight: 800; text-transform: uppercase; background: #6366f1; color: #ffffff; padding: 2px 6px; border-radius: 9999px;">Popular</span>
+              </div>
+              <span style="font-size: 18px; font-weight: 800; color: #ffffff;">$49<span style="font-size: 12px; color: #a1a1aa; font-weight: 400;">/mo</span></span>
+            </div>
+            <p style="font-size: 12px; color: #a1a1aa; margin: 0;">1 Daily Brief/day • 6 refreshes/day • 6 Strategy/wk • 25 Chat/day</p>
+          </div>
+
+          <!-- Lifetime Pill -->
+          <div id="pill-lifetime" class="plan-pill" onclick="selectPlan('LIFETIME')">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <strong style="font-size: 16px; color: #ffffff;">Lifetime Access</strong>
+                <span style="font-size: 9px; font-weight: 800; text-transform: uppercase; background: linear-gradient(135deg, #a855f7, #ec4899); color: #ffffff; padding: 2px 6px; border-radius: 9999px;">7-Day Offer</span>
+              </div>
+              <span style="font-size: 18px; font-weight: 800; color: #c084fc;">$149<span style="font-size: 12px; color: #a1a1aa; font-weight: 400;"> one-time</span></span>
+            </div>
+            <p style="font-size: 12px; color: #a1a1aa; margin: 0;">1 Daily Brief/day • 4 refreshes/day • 4 Strategy/wk • 15 Chat/day • Never expires</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Order Summary & Checkout Action -->
+      <div class="panel-card" style="padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h2 style="font-size: 16px; font-weight: 800; color: #ffffff; margin-bottom: 18px;">2. Order Summary</h2>
+          
+          <div style="background: #09090b; border: 1px solid #27272a; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #18181b;">
+              <span style="font-size: 15px; font-weight: 700; color: #ffffff;" id="summary-plan-name">Pro Plan</span>
+              <span style="font-size: 20px; font-weight: 900; color: #ffffff;" id="summary-price">$49</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #a1a1aa;" id="summary-features">
+              <div>✓ 1 Daily Growth Brief / day</div>
+              <div>✓ 6 manual Daily Brief refreshes / day</div>
+              <div>✓ 6 AI Strategy Briefs / week</div>
+              <div>✓ 25 AI Chat messages / day</div>
+              <div>✓ Automated hourly crawling &amp; anomaly alerts</div>
+            </div>
+          </div>
+
+          <div style="font-size: 12px; color: #71717a; line-height: 1.5;">
+            🔒 Payments are processed securely with server-side signature verification. Instant activation.
+          </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <button id="pay-btn" onclick="handlePayment()" style="width: 100%; background: #ffffff; color: #000000; font-size: 15px; font-weight: 800; padding: 15px; border-radius: 12px; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(255,255,255,0.15); transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='#f4f4f5'" onmouseout="this.style.backgroundColor='#ffffff'">
+            Pay &amp; Activate Plan
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid #27272a; padding: 20px 24px; text-align: center; font-size: 12px; color: #71717a;">
+    MerchMindz E-Commerce Intelligence &copy; 2026. All rights reserved.
+  </footer>
+
+  <script>
+    let currentPlan = 'PRO';
+    const API_BASE = (typeof window !== "undefined" && window.location.port === "3000") ? "" : "";
+
+    const PLAN_DETAILS = {
+      BASE: {
+        name: 'Base Plan',
+        price: '$19',
+        features: [
+          '✓ 1 Daily Growth Brief / day',
+          '✓ 2 manual Daily Brief refreshes / day',
+          '✓ 2 AI Strategy Briefs / week',
+          '✓ 6 AI Chat messages / day',
+          '✓ Automated hourly crawling & diffing'
+        ]
+      },
+      PRO: {
+        name: 'Pro Plan',
+        price: '$49',
+        features: [
+          '✓ 1 Daily Growth Brief / day',
+          '✓ 6 manual Daily Brief refreshes / day',
+          '✓ 6 AI Strategy Briefs / week',
+          '✓ 25 AI Chat messages / day',
+          '✓ Automated hourly crawling & anomaly alerts'
+        ]
+      },
+      LIFETIME: {
+        name: 'Lifetime Access (7-Day Offer)',
+        price: '$149 one-time',
+        features: [
+          '✓ 1 Daily Growth Brief / day',
+          '✓ 4 manual Daily Brief refreshes / day',
+          '✓ 4 AI Strategy Briefs / week',
+          '✓ 15 AI Chat messages / day',
+          '✓ Permanent lifetime access (no monthly renewal)'
+        ]
+      }
+    };
+
+    function selectPlan(plan) {
+      currentPlan = plan.toUpperCase();
+      ['base', 'pro', 'lifetime'].forEach(p => {
+        const el = document.getElementById('pill-' + p);
+        if (el) el.classList.toggle('active', p.toUpperCase() === currentPlan);
+      });
+
+      const details = PLAN_DETAILS[currentPlan] || PLAN_DETAILS.PRO;
+      document.getElementById('summary-plan-name').textContent = details.name;
+      document.getElementById('summary-price').textContent = details.price;
+      document.getElementById('summary-features').innerHTML = details.features.map(f => `<div>${f}</div>`).join('');
+    }
+
+    // Initialize from URL params or launch status
+    (function init() {
+      if (typeof window !== "undefined" && localStorage.getItem('isLoggedIn') !== 'true') {
+        showAlert('Please sign in to select and activate your plan. Redirecting to login...');
+        setTimeout(() => {
+          window.location.href = '/login';
+        }, 1200);
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedPlan = (params.get('plan') || 'pro').toUpperCase();
+
+      fetch(API_BASE + '/api/plans/launch-status')
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.launchStatus && !data.launchStatus.active) {
+            const lifetimePill = document.getElementById('pill-lifetime');
+            if (lifetimePill) lifetimePill.style.display = 'none';
+            if (requestedPlan === 'LIFETIME') {
+              selectPlan('PRO');
+              return;
+            }
+          }
+          selectPlan(PLAN_DETAILS[requestedPlan] ? requestedPlan : 'PRO');
+        })
+        .catch(() => selectPlan('PRO'));
+    })();
+
+    function showAlert(msg, isSuccess = false) {
+      const box = document.getElementById('alert-box');
+      box.style.display = 'block';
+      box.style.backgroundColor = isSuccess ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)';
+      box.style.border = isSuccess ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(239, 68, 68, 0.4)';
+      box.style.color = isSuccess ? '#34d399' : '#f87171';
+      box.innerHTML = msg;
+    }
+
+    async function handlePayment() {
+      const payBtn = document.getElementById('pay-btn');
+      payBtn.disabled = true;
+      payBtn.textContent = 'Initializing Payment...';
+
+      try {
+        const res = await fetch(API_BASE + '/api/payment/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ plan: currentPlan, currency: 'USD' })
+        });
+
+        const orderData = await res.json();
+        if (res.status === 401) {
+          showAlert((orderData.error || 'Authentication required.') + ' Redirecting to login...');
+          setTimeout(() => { window.location.href = '/login'; }, 1500);
+          return;
+        }
+
+        if (!res.ok) {
+          showAlert(orderData.error || 'Failed to create payment order');
+          payBtn.disabled = false;
+          payBtn.textContent = 'Pay & Activate Plan';
+          return;
+        }
+
+        if (orderData.isLiveRazorpay && typeof Razorpay !== 'undefined') {
+          // Open Razorpay Standard Checkout
+          const options = {
+            key: orderData.keyId,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            name: 'MerchMindz',
+            description: `${orderData.planName} Activation`,
+            order_id: orderData.orderId,
+            prefill: { email: orderData.userEmail || '' },
+            theme: { color: '#6366f1' },
+            handler: async function (response) {
+              await verifyAndActivate({
+                orderId: response.razorpay_order_id || orderData.orderId,
+                paymentId: response.razorpay_payment_id,
+                signature: response.razorpay_signature,
+                plan: currentPlan
+              });
+            },
+            modal: {
+              ondismiss: function () {
+                payBtn.disabled = false;
+                payBtn.textContent = 'Pay & Activate Plan';
+              }
+            }
+          };
+          const rzp = new Razorpay(options);
+          rzp.open();
+        } else {
+          // Development / Direct verified activation flow
+          await verifyAndActivate({
+            orderId: orderData.orderId,
+            paymentId: `pay_${Date.now()}_dev`,
+            signature: null,
+            plan: currentPlan
+          });
+        }
+      } catch (err) {
+        showAlert('Payment failed: ' + err.message);
+        payBtn.disabled = false;
+        payBtn.textContent = 'Pay & Activate Plan';
+      }
+    }
+
+    async function verifyAndActivate(payload) {
+      const payBtn = document.getElementById('pay-btn');
+      payBtn.textContent = 'Verifying Payment...';
+
+      try {
+        const verifyRes = await fetch(API_BASE + '/api/payment/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(payload)
+        });
+
+        const verifyData = await verifyRes.json();
+        if (verifyRes.status === 401) {
+          showAlert((verifyData.error || 'Authentication required.') + ' Redirecting to login...');
+          setTimeout(() => { window.location.href = '/login'; }, 1500);
+          return;
+        }
+
+        if (verifyRes.ok && verifyData.success) {
+          showAlert(`✓ ${verifyData.message} Redirecting to your dashboard...`, true);
+          localStorage.setItem('isLoggedIn', 'true');
+          setTimeout(() => {
+            window.location.href = '/dashboard';
+          }, 1500);
+        } else {
+          showAlert(verifyData.error || 'Payment verification failed');
+          payBtn.disabled = false;
+          payBtn.textContent = 'Pay & Activate Plan';
+        }
+      } catch (err) {
+        showAlert('Verification failed: ' + err.message);
+        payBtn.disabled = false;
+        payBtn.textContent = 'Pay & Activate Plan';
+      }
+    }
+  </script>
+
+</body>
+</html>

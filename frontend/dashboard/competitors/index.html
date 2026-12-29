@@ -1,0 +1,457 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head><script src="/mock-api.js"></script>
+  
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="/_next/static/css/db518ff1c77bdc1b.css" data-precedence="next"/>
+  <title>Competitors | MerchMindz</title>
+  <meta name="description" content="Shopify Competitive Intelligence Platform"/>
+</head>
+<body class="bg-black antialiased">
+  <div class="flex flex-col md:flex-row h-screen bg-black text-white antialiased overflow-hidden">
+    
+    <!-- Mobile Header -->
+    <header class="md:hidden flex items-center justify-between bg-zinc-950 border-b border-zinc-800 px-4 py-3 shrink-0 z-30">
+      <div class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap w-5 h-5 text-indigo-400 shrink-0"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg>
+        MerchMindz
+      </div>
+      <button class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 transition focus:outline-none" aria-label="Open Navigation Menu" id="open-menu-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu w-6 h-6"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+      </button>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 transition-opacity duration-200 md:hidden opacity-0 pointer-events-none" id="mobile-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-zinc-950 border-r border-zinc-800 flex flex-col justify-between p-4 transform transition-transform duration-200 ease-in-out md:static md:translate-x-0 shrink-0 -translate-x-full" id="sidebar-menu"><div class="space-y-6"><div class="flex items-center justify-between px-2"><div class="text-xl font-bold tracking-tight text-white flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap w-5 h-5 text-indigo-400 shrink-0" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg> MerchMindz</div><button class="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 transition md:hidden" aria-label="Close Menu" id="close-menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-5 h-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><nav class="space-y-1"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard w-5 h-5 shrink-0" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>Dashboard</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/store"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-store w-5 h-5 shrink-0" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path><path d="M2 7h20"></path><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7"></path></svg>My Store</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/store/products"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-boxes w-5 h-5 shrink-0" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l6 3.43a2 2 0 0 0 2.06 0l6-3.43a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L12 9.49l-9.03 3.43z"></path><path d="m12 9.49 9.03 3.43"></path><path d="m12 9.49-9.03 3.43"></path><path d="M21 16.24v-3.24a2 2 0 0 0-.97-1.71L12 5.51l-8.03 5.78A2 2 0 0 0 3 13v3.24"></path></svg>My Store Products</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/store-changes"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-history w-5 h-5 shrink-0" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>Store Changes</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition bg-zinc-800 text-white font-semibold" href="/dashboard/competitors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe w-5 h-5 shrink-0 text-indigo-400" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>Competitors</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/competitors/products"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package w-5 h-5 shrink-0" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg>Competitor Products</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/changes"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell w-5 h-5 shrink-0" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>Changes</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/products"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag w-5 h-5 shrink-0" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>Product Analytics</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/analytics"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-line w-5 h-5 shrink-0" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>Metrics & Graphs</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/scheduler"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock w-5 h-5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Scheduler Logs</a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-zinc-300 hover:bg-zinc-900 hover:text-white" href="/dashboard/settings"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings w-5 h-5 shrink-0" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>System Settings</a></nav></div><button class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-500 hover:bg-zinc-900 hover:text-red-400 transition w-full" id="logout-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out w-5 h-5 shrink-0" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>Sign out</button></aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto bg-black p-4 sm:p-6 md:p-8">
+      <div class="space-y-8 max-w-6xl animate-fade-up">
+        
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">Competitors</h1>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Monitor competitor storefronts with automatic initial crawl &amp; matching.</p>
+          </div>
+          <button id="refresh-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 font-semibold text-xs sm:text-sm rounded-lg active:scale-95 active:opacity-80 transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw w-4 h-4"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+            Refresh
+          </button>
+        </div>
+
+        <!-- Add Competitor Card -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 sm:p-6 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+              Add Competitor Target
+            </h2>
+            <span class="text-xs text-zinc-500">Automatic initial crawl &amp; matching enabled</span>
+          </div>
+
+          <!-- Error Alert -->
+          <div id="error-box" class="items-center justify-between gap-3 bg-red-950/30 border border-red-500/30 rounded-lg px-4 py-3" style="display: none;">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <svg class="w-5 h-5 shrink-0 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <p id="error-msg" class="text-sm text-red-300 font-medium break-words"></p>
+            </div>
+            <button type="button" id="close-error-btn" onclick="hideCompetitorError()" class="text-zinc-400 hover:text-white p-1 rounded transition text-base font-semibold leading-none shrink-0" title="Dismiss">✕</button>
+          </div>
+
+          <!-- Form -->
+          <form id="add-competitor-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 mb-2 uppercase tracking-wider">Competitor Name</label>
+              <input id="comp-name" type="text" placeholder="e.g. Printful Demo Store" required class="w-full bg-black border border-zinc-800 px-4 py-2.5 rounded-lg text-white text-sm focus:outline-none focus:border-indigo-500 transition placeholder-zinc-600"/>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 mb-2 uppercase tracking-wider">Store Base URL</label>
+              <input id="comp-url" type="text" placeholder="e.g. https://printful-demo-store.myshopify.com" required class="w-full bg-black border border-zinc-800 px-4 py-2.5 rounded-lg text-white text-sm focus:outline-none focus:border-indigo-500 transition placeholder-zinc-600"/>
+            </div>
+            <div>
+              <button id="submit-btn" type="submit" class="w-full bg-white hover:bg-zinc-200 text-black font-semibold text-sm py-2.5 px-4 rounded-lg transition active:scale-95 disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2">
+                <span id="btn-text">Add Target</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Live Crawl Progress Notice -->
+          <div id="crawl-progress-banner" class="items-center gap-3 bg-indigo-950/40 border border-indigo-500/30 rounded-lg px-4 py-3 text-indigo-300 text-xs sm:text-sm animate-pulse" style="display: none;">
+            <svg class="animate-spin w-4 h-4 text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            <span id="progress-banner-text">Initial crawl &amp; product matching running in background...</span>
+          </div>
+        </div>
+
+        <!-- Competitor Target List -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+              Tracked Competitors (<span id="competitors-count">0</span>)
+            </h2>
+          </div>
+
+          <div id="competitors-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="h-28 bg-zinc-900 border border-zinc-800 rounded-xl animate-pulse"></div>
+            <div class="h-28 bg-zinc-900 border border-zinc-800 rounded-xl animate-pulse"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = window.location.port === "3000" ? "" : "";
+
+    const form = document.getElementById("add-competitor-form");
+    const nameInput = document.getElementById("comp-name");
+    const urlInput = document.getElementById("comp-url");
+    const submitBtn = document.getElementById("submit-btn");
+    const btnText = document.getElementById("btn-text");
+    const errorBox = document.getElementById("error-box");
+    const errorMsg = document.getElementById("error-msg");
+    const container = document.getElementById("competitors-container");
+    const countSpan = document.getElementById("competitors-count");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const progressBanner = document.getElementById("crawl-progress-banner");
+    const progressBannerText = document.getElementById("progress-banner-text");
+
+    let isSubmitting = false;
+    let isRefreshing = false;
+    let pollTimer = null;
+    let pollCount = 0;
+    let maxCompetitorLimit = null;
+
+    // Mobile nav toggle
+    const mobileMenu = document.getElementById("sidebar-menu");
+    const mobileBackdrop = document.getElementById("mobile-backdrop");
+    document.getElementById("open-menu-btn")?.addEventListener("click", () => {
+      mobileMenu.classList.remove("-translate-x-full");
+      mobileBackdrop.classList.remove("opacity-0", "pointer-events-none");
+    });
+    document.getElementById("close-menu-btn")?.addEventListener("click", closeMenu);
+    mobileBackdrop?.addEventListener("click", closeMenu);
+    function closeMenu() {
+      mobileMenu.classList.add("-translate-x-full");
+      mobileBackdrop.classList.add("opacity-0", "pointer-events-none");
+    }
+
+    // Sign out
+    document.getElementById("logout-btn")?.addEventListener("click", () => {
+      window.location.href = "/";
+    });
+
+    async function loadCompetitors(isSilent = false) {
+      if (isRefreshing && !isSilent) return;
+      isRefreshing = true;
+
+      if (!isSilent) {
+        if (refreshBtn) {
+          refreshBtn.disabled = true;
+          refreshBtn.innerHTML = `
+            <svg class="animate-spin w-4 h-4 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            Refreshing...
+          `;
+        }
+        if (!container.children.length || container.innerHTML.includes("Failed to load")) {
+          container.innerHTML = `
+            <div class="h-28 bg-zinc-900 border border-zinc-800 rounded-xl animate-pulse"></div>
+            <div class="h-28 bg-zinc-900 border border-zinc-800 rounded-xl animate-pulse"></div>
+          `;
+        }
+      }
+
+      try {
+        const [compRes, subRes] = await Promise.all([
+          fetch(`${API_BASE}/api/competitors`, { credentials: "include" }),
+          fetch(`${API_BASE}/api/subscription/status`, { credentials: "include" }).catch(() => null),
+        ]);
+
+        if (!compRes.ok) throw new Error(`HTTP ${compRes.status}`);
+        const data = await compRes.json();
+
+        if (subRes && subRes.ok) {
+          const subData = await subRes.json().catch(() => null);
+          if (subData?.limits?.maxCompetitors) {
+            maxCompetitorLimit = subData.limits.maxCompetitors;
+          }
+        }
+
+        const competitors = Array.isArray(data) ? data : [];
+        renderCompetitors(competitors);
+
+        // Check if any competitor is currently crawling
+        const hasPendingCrawl = competitors.some(c => Boolean(c.isCrawling || c.status === "CRAWLING"));
+        if (hasPendingCrawl && pollCount < 15) {
+          if (pollTimer) clearTimeout(pollTimer);
+          pollCount++;
+          pollTimer = setTimeout(() => {
+            loadCompetitors(true);
+          }, 3500);
+        } else {
+          pollCount = 0;
+          if (pollTimer) clearTimeout(pollTimer);
+        }
+
+      } catch (err) {
+        console.error("Failed to load competitors:", err);
+        container.innerHTML = `
+          <div class="col-span-full bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 text-center text-zinc-400 text-sm space-y-3">
+            <p class="text-red-400 font-semibold">Failed to load competitors target list.</p>
+            <p class="text-xs text-zinc-500">The server took too long to respond or database is synchronizing.</p>
+            <button onclick="window.loadCompetitors()" class="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg text-xs font-semibold inline-flex items-center gap-2 transition active:scale-95">
+              <svg class="w-3.5 h-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+              Retry Now
+            </button>
+          </div>
+        `;
+      } finally {
+        isRefreshing = false;
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw w-4 h-4"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+            Refresh
+          `;
+        }
+      }
+    }
+
+    // Expose to window so inline onclick="window.loadCompetitors()" works reliably
+    window.loadCompetitors = loadCompetitors;
+
+    function renderCompetitors(competitors) {
+      if (maxCompetitorLimit) {
+        countSpan.textContent = `${competitors.length} / ${maxCompetitorLimit}`;
+      } else {
+        countSpan.textContent = competitors.length;
+      }
+
+      if (competitors.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 text-center">
+            <p class="text-sm text-zinc-500">No competitors tracked yet. Add one above to start automatic monitoring.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = competitors.map(c => {
+        const isCrawling = Boolean(c.isCrawling || c.status === "CRAWLING");
+
+        return `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-zinc-700 transition relative overflow-hidden">
+          ${isCrawling ? `<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 animate-pulse"></div>` : ''}
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0 flex-1">
+              <h3 class="text-base font-bold text-white truncate">${escapeHtml(c.name)}</h3>
+              <p class="text-xs text-zinc-400 font-mono mt-1 truncate">${escapeHtml(c.baseUrl)}</p>
+              
+              <div class="flex flex-wrap items-center gap-2 mt-3">
+                ${isCrawling ? `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-ping"></span>
+                    CRAWLING &amp; MATCHING
+                  </span>
+                  
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-zinc-800/80 text-zinc-300 border border-zinc-700/50">
+                    <svg class="animate-spin w-3 h-3 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    Discovering products in background...
+                  </span>
+                ` : `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    ${c.status || "ACTIVE"}
+                  </span>
+                  
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path></svg>
+                    ${c.productCount || 0} Products Discovered
+                  </span>
+                `}
+              </div>
+            </div>
+
+            <button onclick="window.deleteCompetitor('${c.id}', '${escapeHtml(c.name)}')" class="shrink-0 p-2 text-zinc-500 hover:text-red-400 hover:bg-red-950/30 rounded-lg transition" title="Remove competitor">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="text-zinc-500">Added ${new Date(c.createdAt).toLocaleDateString()}</span>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1.5 text-zinc-400 text-xs">
+                <span>Currency:</span>
+                <select onchange="window.updateCompetitorCurrency('${c.id}', this.value)" class="bg-black border border-zinc-800 hover:border-zinc-700 text-white rounded px-2 py-1 text-xs focus:outline-none focus:border-indigo-500 transition">
+                  <option value="" ${!c.currency ? 'selected' : ''}>Auto (Snapshot${c.detectedCurrency && c.detectedCurrency !== "UNKNOWN" ? `: ${c.detectedCurrency}` : ''})</option>
+                  <option value="USD" ${c.currency === 'USD' ? 'selected' : ''}>USD ($)</option>
+                  <option value="EUR" ${c.currency === 'EUR' ? 'selected' : ''}>EUR (€)</option>
+                  <option value="GBP" ${c.currency === 'GBP' ? 'selected' : ''}>GBP (£)</option>
+                  <option value="INR" ${c.currency === 'INR' ? 'selected' : ''}>INR (₹)</option>
+                  <option value="CAD" ${c.currency === 'CAD' ? 'selected' : ''}>CAD ($)</option>
+                  <option value="AUD" ${c.currency === 'AUD' ? 'selected' : ''}>AUD ($)</option>
+                </select>
+              </label>
+              <a href="/dashboard/competitors/products" class="text-indigo-400 hover:text-indigo-300 font-medium inline-flex items-center gap-1 hover:underline">
+                View Catalog Products →
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    async function updateCompetitorCurrency(id, currency) {
+      try {
+        const res = await fetch(`${API_BASE}/api/competitors/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ currency: currency || null })
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          alert(errData.error || "Failed to update competitor currency");
+          loadCompetitors();
+        }
+      } catch (err) {
+        console.error("Error updating competitor currency:", err);
+        alert("Network error updating currency");
+        loadCompetitors();
+      }
+    }
+    window.updateCompetitorCurrency = updateCompetitorCurrency;
+
+    async function deleteCompetitor(id, name) {
+      if (!confirm(`Are you sure you want to remove ${name}?`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/competitors/${id}`, {
+          method: "DELETE",
+          credentials: "include"
+        });
+        if (res.ok) {
+          loadCompetitors();
+        } else {
+          alert("Failed to delete competitor");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Network error deleting competitor");
+      }
+    }
+    window.deleteCompetitor = deleteCompetitor;
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    let errorTimer = null;
+
+    function hideCompetitorError() {
+      if (errorBox) errorBox.style.display = "none";
+      if (errorTimer) {
+        clearTimeout(errorTimer);
+        errorTimer = null;
+      }
+    }
+    window.hideCompetitorError = hideCompetitorError;
+
+    function showCompetitorError(msg) {
+      if (!errorBox || !errorMsg) return;
+      if (errorTimer) {
+        clearTimeout(errorTimer);
+        errorTimer = null;
+      }
+      errorMsg.textContent = msg || "Failed to add competitor target.";
+      errorBox.style.display = "flex";
+      errorTimer = setTimeout(() => {
+        errorBox.style.display = "none";
+        errorTimer = null;
+      }, 10000);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      const name = nameInput.value.trim();
+      const url = urlInput.value.trim();
+
+      if (!name || !url) return;
+
+      isSubmitting = true;
+      hideCompetitorError();
+      submitBtn.disabled = true;
+
+      btnText.innerHTML = `
+        <svg class="animate-spin w-4 h-4 text-black inline-block mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        Adding target...
+      `;
+
+      progressBanner.style.display = "flex";
+      progressBannerText.textContent = `Validating storefront and triggering automatic crawl & matching for "${name}"...`;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/competitors`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ name, baseUrl: url }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed with status ${res.status}`);
+        }
+
+        btnText.textContent = "✓ Added Target!";
+        nameInput.value = "";
+        urlInput.value = "";
+
+        // Reload list immediately
+        await loadCompetitors(true);
+
+        progressBannerText.textContent = `✓ Successfully added "${name}"! Background product crawl and AI catalog matching are in progress.`;
+        setTimeout(() => {
+          progressBanner.style.display = "none";
+        }, 7000);
+
+        setTimeout(() => {
+          btnText.textContent = "Add Target";
+          submitBtn.disabled = false;
+          isSubmitting = false;
+        }, 2000);
+
+      } catch (err) {
+        console.error("Add competitor error:", err);
+        nameInput.value = "";
+        urlInput.value = "";
+        showCompetitorError(err.message || "Failed to add competitor target.");
+        progressBanner.style.display = "none";
+        btnText.textContent = "Add Target";
+        submitBtn.disabled = false;
+        isSubmitting = false;
+      }
+    });
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", () => loadCompetitors(false));
+    }
+
+    loadCompetitors();
+  </script>
+<script src="/sidebar-nav.js"></script></body>
+</html>
