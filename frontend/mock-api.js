@@ -13,7 +13,7 @@
     if (!localStorage.getItem('token')) localStorage.setItem('token', 'demo-portfolio-token');
     if (!localStorage.getItem('userEmail')) localStorage.setItem('userEmail', 'demo@merchmindz.app');
     if (!localStorage.getItem('userName')) localStorage.setItem('userName', 'Alex Rivera');
-  } catch (e) {}
+  } catch (e) { }
 
   // ---------------------------------------------------------------------------
   // 2. Client-Side Toast Notification System
@@ -965,7 +965,7 @@
         try {
           localStorage.setItem('isLoggedIn', 'true');
           localStorage.setItem('token', 'demo-portfolio-token');
-        } catch (e) {}
+        } catch (e) { }
         window.showDemoToast('Signed into MerchMindz Demo Workspace', 'success');
         return jsonResponse({ success: true, token: 'demo-portfolio-token', user: { email: body.email || 'demo@merchmindz.app', name: 'Alex Rivera' } });
       }
