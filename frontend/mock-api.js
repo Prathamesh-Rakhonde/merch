@@ -23,7 +23,7 @@
     if (!container && document.body) {
       container = document.createElement('div');
       container.id = 'merchmindz-demo-toast-container';
-      container.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:380px;pointer-events:none;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif';
+      container.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 32px));pointer-events:none;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif';
       document.body.appendChild(container);
     }
     return container;
